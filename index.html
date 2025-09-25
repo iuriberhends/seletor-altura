@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seletor de Altura</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fff;
+      margin: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .toggle {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .toggle button {
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-size: 14px;
+      border-radius: 20px;
+      margin: 0 5px;
+      background: #f1f1f1;
+    }
+
+    .toggle .active {
+      background: #ff4da6;
+      color: #fff;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .slider {
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Qual sua altura?</h2>
+
+  <div class="toggle">
+    <button id="cmBtn" class="active">cm</button>
+    <button id="inchBtn">pol</button>
+  </div>
+
+  <div class="value"><span id="heightValue">150</span><span id="unit">cm</span></div>
+
+  <input type="range" min="100" max="220" value="150" class="slider" id="heightSlider">
+
+  <script>
+    const cmBtn = document.getElementById('cmBtn');
+    const inchBtn = document.getElementById('inchBtn');
+    const heightValue = document.getElementById('heightValue');
+    const unit = document.getElementById('unit');
+    const slider = document.getElementById('heightSlider');
+
+    let isCm = true;
+
+    function updateValue(val) {
+      if (isCm) {
+        heightValue.textContent = val;
+        unit.textContent = "cm";
+      } else {
+        let inches = (val / 2.54).toFixed(1);
+        heightValue.textContent = inches;
+        unit.textContent = "pol";
+      }
+    }
+
+    slider.addEventListener("input", () => {
+      updateValue(slider.value);
+    });
+
+    cmBtn.addEventListener("click", () => {
+      isCm = true;
+      cmBtn.classList.add("active");
+      inchBtn.classList.remove("active");
+      slider.min = 100;
+      slider.max = 220;
+      updateValue(slider.value);
+    });
+
+    inchBtn.addEventListener("click", () => {
+      isCm = false;
+      inchBtn.classList.add("active");
+      cmBtn.classList.remove("active");
+      slider.min = 39; 
+      slider.max = 87;
+      updateValue(slider.value * 2.54); 
+    });
+
+    updateValue(slider.value);
+  </script>
+
+</body>
+</html>
